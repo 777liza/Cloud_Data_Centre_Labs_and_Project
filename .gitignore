@@ -1,0 +1,133 @@
+############################
+# OS-specific  files
+############################
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+############################
+# Editor / IDE settings
+############################
+# VS Code
+.vscode/
+.history/
+*.code-workspace
+
+# JetBrains / IntelliJ / WebStorm / PyCharm, etc.
+.idea/
+*.iml
+
+# Vim
+*.swp
+*.swo
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+############################
+# Python
+############################
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+
+# Tools / caches
+.pytest_cache/
+.mypy_cache/
+.tox/
+.coverage
+htmlcov/
+
+############################
+# Node / JavaScript
+############################
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-lock.yaml
+# Keep lockfiles like package-lock.json so they are versioned
+
+############################
+# Java / JVM
+############################
+*.class
+# Maven / Gradle outputs
+target/
+out/
+.gradle/
+build/
+
+############################
+# .NET / C# (just in case)
+############################
+bin/
+obj/
+*.user
+*.suo
+
+############################
+# C / C++ / general compiled
+############################
+*.o
+*.obj
+*.so
+*.dll
+*.exe
+*.out
+*.a
+*.lib
+
+############################
+# Logs and temporary files
+############################
+*.log
+*.tmp
+*.temp
+
+############################
+# Docker / Compose intermediates
+############################
+# (Dockerfile itself SHOULD be tracked)
+.dockerignore
+
+############################
+# Local environment & secrets
+############################
+.env
+.env.*
+*.local
+
+############################
+# Misc tooling
+############################
+# IDE project settings for Eclipse, etc.
+.project
+.settings/
+.classpath
+

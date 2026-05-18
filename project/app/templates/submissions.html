@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h1 class="h5 mb-3">Submissions</h1>
+
+    {% if uploads %}
+      <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Project</th>
+              <th>Filename</th>
+              <th>Storage</th>
+              <th>Status</th>
+              <th>Size</th>
+              <th>Uploaded</th>
+              {% if session.user.role in ["lecturer", "admin"] %}
+                <th>Review action</th>
+              {% endif %}
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for item in uploads %}
+              <tr>
+                <td>{{ item.email }}</td>
+                <td>{{ item.project_title }}</td>
+                <td>{{ item.original_filename }}</td>
+
+                <td>
+                  <span class="badge bg-secondary">{{ item.storage }}</span>
+                  <div class="small text-muted">{{ item.stored_key }}</div>
+                </td>
+
+                <td>
+                  {% if item.status == "submitted" %}
+                    <span class="badge bg-primary">submitted</span>
+                  {% elif item.status == "reviewed" %}
+                    <span class="badge bg-success">reviewed</span>
+                  {% elif item.status == "rejected" %}
+                    <span class="badge bg-danger">rejected</span>
+                  {% else %}
+                    {{ item.status }}
+                  {% endif %}
+                </td>
+
+                <td>{{ item.size_bytes }} bytes</td>
+                <td>{{ item.created_at }}</td>
+
+                {% if session.user.role in ["lecturer", "admin"] %}
+                  <td>
+                    <form method="POST" action="/uploads/{{ item.id }}/status" class="d-flex gap-2">
+                      <select name="status" class="form-select form-select-sm">
+                        <option value="submitted" {% if item.status == "submitted" %}selected{% endif %}>submitted</option>
+                        <option value="reviewed" {% if item.status == "reviewed" %}selected{% endif %}>reviewed</option>
+                        <option value="rejected" {% if item.status == "rejected" %}selected{% endif %}>rejected</option>
+                      </select>
+                      <button class="btn btn-sm btn-outline-primary" type="submit">Update</button>
+                    </form>
+                  </td>
+                {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted">No submissions yet.</p>
+    {% endif %}
+
+    <a class="btn btn-outline-primary btn-sm" href="/upload">Upload another file</a>
+  </div>
+</div>
+{% endblock %}

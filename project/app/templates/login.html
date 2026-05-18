@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h5 mb-3">Login</h1>
+
+        {% if msg %}
+          <div class="alert alert-{{ kind }}" role="alert">{{ msg }}</div>
+        {% endif %}
+
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input class="form-control" name="email" type="email" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input class="form-control" name="password" type="password" required>
+          </div>
+
+          <button class="btn btn-primary w-100" type="submit">Login</button>
+        </form>
+
+        <hr>
+
+        <p class="small text-muted mb-1">Demo accounts:</p>
+        <ul class="small text-muted mb-0">
+          <li>student@example.com / student123</li>
+          <li>lecturer@example.com / lecturer123</li>
+          <li>admin@example.com / admin123</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16
+    container_name: cloud_mvp_db
+    environment:
+      POSTGRES_USER: clouduser
+      POSTGRES_PASSWORD: cloudpass
+      POSTGRES_DB: cloudmvp
+    ports:
+      - "5440:5432"
+    volumes:
+      - pgdata_cloud_mvp:/var/lib/postgresql/data
+
+  web:
+    build: .
+    container_name: cloud_mvp_web
+    ports:
+      - "5005:5000"
+    environment:
+      - SECRET_KEY=dev_only_change_me
+      - DATABASE_URL=postgresql://clouduser:cloudpass@db:5432/cloudmvp
+    volumes:
+      - .:/app
+      - ./uploads:/app/uploads
+    depends_on:
+      - db
+
+volumes:
+  pgdata_cloud_mvp:

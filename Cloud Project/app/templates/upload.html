@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h5 mb-3">Upload File</h1>
+
+        {% if msg %}
+          <div class="alert alert-{{ kind }}" role="alert">{{ msg }}</div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">Choose a file</label>
+            <input class="form-control" type="file" name="file" required>
+            <div class="form-text">Saved locally into uploads/ folder.</div>
+          </div>
+          <button class="btn btn-primary w-100" type="submit">Upload</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
